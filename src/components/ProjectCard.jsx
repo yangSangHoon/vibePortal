@@ -1,13 +1,13 @@
 function ProjectCard({ project, onEdit, onDelete }) {
-  const { title, description, deployUrl, githubUrl, thumbnail } = project
+  const { title, description, deploy_url, github_url, thumbnail_url } = project
 
-  const linkUrl = deployUrl || githubUrl
+  const linkUrl = deploy_url || github_url
 
   return (
     <div className="project-card">
-      {thumbnail ? (
+      {thumbnail_url ? (
         <a href={linkUrl} target="_blank" rel="noopener noreferrer">
-          <img className="card-thumbnail" src={thumbnail} alt={title} />
+          <img className="card-thumbnail" src={thumbnail_url} alt={title} />
         </a>
       ) : (
         <a href={linkUrl} target="_blank" rel="noopener noreferrer">
@@ -22,13 +22,13 @@ function ProjectCard({ project, onEdit, onDelete }) {
         {description && <p className="card-description">{description}</p>}
 
         <div className="card-links">
-          {deployUrl && (
-            <a href={deployUrl} target="_blank" rel="noopener noreferrer">
+          {deploy_url && (
+            <a href={deploy_url} target="_blank" rel="noopener noreferrer">
               Live
             </a>
           )}
-          {githubUrl && (
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+          {github_url && (
+            <a href={github_url} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
           )}

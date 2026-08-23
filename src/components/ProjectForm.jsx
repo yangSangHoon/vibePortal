@@ -4,10 +4,13 @@ function ProjectForm({ onSave, onCancel, initialData }) {
   const [form, setForm] = useState({
     title: initialData?.title || '',
     description: initialData?.description || '',
-    deployUrl: initialData?.deployUrl || '',
-    githubUrl: initialData?.githubUrl || '',
-    thumbnail: initialData?.thumbnail || '',
+    deploy_url: initialData?.deploy_url || '',
+    github_url: initialData?.github_url || '',
+    thumbnail_url: initialData?.thumbnail_url || '',
   })
+  const [thumbnailFile, setThumbnailFile] = useState(null)
+  const [previewUrl, setPreviewUrl] = useState(initialData?.thumbnail_url || '')
+  const [saving, setSaving] = useState(false)
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -16,17 +19,19 @@ function ProjectForm({ onSave, onCancel, initialData }) {
   const handleFileChange = (e) => {
     const file = e.target.files[0]
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = (ev) => {
-      setForm(prev => ({ ...prev, thumbnail: ev.target.result }))
-    }
-    reader.readAsDataURL(file)
+    setThumbnailFile(file)
+    setPreviewUrl(URL.createObjectURL(file))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!form.title.trim()) return
-    onSave(form)
+    setSaving(true)
+    try {
+      await onSave(form, thumbnailFile)
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -59,8 +64,8 @@ function ProjectForm({ onSave, onCancel, initialData }) {
       <div className="form-group">
         <label>배포 URL</label>
         <input
-          name="deployUrl"
-          value={form.deployUrl}
+          name="deploy_url"
+          value={form.deploy_url}
           onChange={handleChange}
           placeholder="https://example.com"
         />
@@ -69,8 +74,8 @@ function ProjectForm({ onSave, onCancel, initialData }) {
       <div className="form-group">
         <label>GitHub URL</label>
         <input
-          name="githubUrl"
-          value={form.githubUrl}
+          name="github_url"
+          value={form.github_url}
           onChange={handleChange}
           placeholder="https://github.com/..."
         />
@@ -79,16 +84,16 @@ function ProjectForm({ onSave, onCancel, initialData }) {
       <div className="form-group">
         <label>썸네일 이미지</label>
         <input type="file" accept="image/*" onChange={handleFileChange} />
-        {form.thumbnail && (
+        {previewUrl && (
           <div className="thumbnail-preview">
-            <img src={form.thumbnail} alt="미리보기" />
+            <img src={previewUrl} alt="미리보기" />
           </div>
         )}
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="btn-save">
-          {initialData ? '수정' : '등록'}
+        <button type="submit" className="btn-save" disabled={saving}>
+          {saving ? '저장 중...' : initialData ? '수정' : '등록'}
         </button>
         <button type="button" className="btn-cancel" onClick={onCancel}>
           취소
