@@ -5,21 +5,22 @@ function ProjectCard({ project, onEdit, onDelete }) {
 
   return (
     <div className="project-card">
-      {thumbnail_url ? (
-        <a href={linkUrl} target="_blank" rel="noopener noreferrer">
+      <a href={linkUrl} target="_blank" rel="noopener noreferrer" className="card-thumbnail-link">
+        {thumbnail_url ? (
           <img className="card-thumbnail" src={thumbnail_url} alt={title} />
-        </a>
-      ) : (
-        <a href={linkUrl} target="_blank" rel="noopener noreferrer">
+        ) : (
           <div className="card-thumbnail-placeholder">
             {title?.charAt(0)?.toUpperCase() || '?'}
           </div>
-        </a>
-      )}
+        )}
+      </a>
 
       <div className="card-body">
+        <div className="card-category">Project</div>
         <h3 className="card-title">{title}</h3>
         {description && <p className="card-description">{description}</p>}
+
+        <div className="card-divider" />
 
         <div className="card-links">
           {deploy_url && (
@@ -36,10 +37,10 @@ function ProjectCard({ project, onEdit, onDelete }) {
 
         <div className="card-actions">
           <button className="btn-edit" onClick={() => onEdit(project)}>
-            수정
+            Edit
           </button>
           <button className="btn-delete" onClick={() => onDelete(project.id)}>
-            삭제
+            Delete
           </button>
         </div>
       </div>

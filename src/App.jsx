@@ -77,7 +77,7 @@ function App() {
   }
 
   const handleDelete = async (id) => {
-    if (!window.confirm('정말 삭제하시겠습니까?')) return
+    if (!window.confirm('Are you sure?')) return
     const { error } = await supabase.from('projects').delete().eq('id', id)
     if (!error) {
       setProjects(prev => prev.filter(p => p.id !== id))
@@ -94,13 +94,22 @@ function App() {
     setEditingProject(null)
   }
 
+  const today = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+
   return (
     <div className="app">
       <header className="header">
-        <h1>My Project Portal</h1>
-        <p className="subtitle">Claude Code로 만든 프로젝트 모음</p>
+        <div className="header-top-line" />
+        <p className="header-date">{today}</p>
+        <h1>IMPRESSION</h1>
+        <p className="subtitle">A collection of projects built with Claude Code</p>
         <button className="btn-add" onClick={() => setShowForm(true)}>
-          + 프로젝트 추가
+          + New Project
         </button>
       </header>
 
@@ -118,11 +127,11 @@ function App() {
 
       <main className="project-grid">
         {loading ? (
-          <div className="empty-state"><p>불러오는 중...</p></div>
+          <div className="empty-state"><p>Loading...</p></div>
         ) : projects.length === 0 ? (
           <div className="empty-state">
-            <p>등록된 프로젝트가 없습니다.</p>
-            <p>위의 "프로젝트 추가" 버튼을 눌러 시작하세요.</p>
+            <p>No projects yet.</p>
+            <p>Click "+ New Project" to get started.</p>
           </div>
         ) : (
           projects.map(project => (
@@ -135,6 +144,10 @@ function App() {
           ))
         )}
       </main>
+
+      <footer className="footer">
+        <p>Built with Claude Code</p>
+      </footer>
     </div>
   )
 }
