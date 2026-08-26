@@ -106,7 +106,7 @@ function App() {
       <header className="header">
         <div className="header-top-line" />
         <p className="header-date">{today}</p>
-        <h1>IMPRESSION</h1>
+        <h1>VIBE PORTAL</h1>
         <p className="subtitle">A collection of projects built with Claude Code</p>
         <button className="btn-add" onClick={() => setShowForm(true)}>
           + New Project
