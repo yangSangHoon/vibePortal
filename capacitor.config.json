@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.yangsanghoon.stockbattle",
+  "appName": "주식 배틀",
+  "webDir": "dist-app",
+  "backgroundColor": "#0f1218",
+  "android": {
+    "backgroundColor": "#0f1218"
+  }
+}

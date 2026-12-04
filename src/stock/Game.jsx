@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
+import { Share } from '@capacitor/share'
 import { api, db } from './api'
 import { remaining } from './format'
 import Leaderboard from './Leaderboard'
@@ -7,6 +9,7 @@ import TradePanel from './TradePanel'
 import TradeHistory from './TradeHistory'
 
 const REFRESH_MS = 30_000
+const WEB_URL = 'https://yangsanghoon.github.io/vibePortal/stock/'
 const TABS = [
   ['rank', '🏆 랭킹'],
   ['me', '💼 내 계좌'],
@@ -81,11 +84,15 @@ export default function Game({ session, onLeave }) {
   const me = rankings.find((p) => p.id === session.playerId)
   const ended = room?.ends_at && new Date(room.ends_at) < new Date()
 
-  const shareLink = () => {
-    const url = new URL(location.href)
+  const shareLink = async () => {
+    const native = Capacitor.isNativePlatform()
+    // 앱 안에서는 location 이 https://localhost 이므로 웹 주소로 초대
+    const url = new URL(native ? WEB_URL : location.href)
     url.search = `?room=${session.code}`
     const text = `📈 주식 배틀 "${room?.name}"에 초대합니다!\n방 코드: ${session.code}\n${url}`
-    if (navigator.share) {
+    if (native) {
+      await Share.share({ title: '주식 배틀', text }).catch(() => {})
+    } else if (navigator.share) {
       navigator.share({ title: '주식 배틀', text }).catch(() => {})
     } else {
       navigator.clipboard?.writeText(text)

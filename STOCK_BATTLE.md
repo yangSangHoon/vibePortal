@@ -45,3 +45,18 @@ npm run dev   # http://localhost:5173/vibePortal/stock/
 
 - 시세 출처: Yahoo Finance 비공식 API. 거래소에 따라 지연 시세일 수 있고, 장 마감 중에는 마지막 종가로 체결됩니다.
 - 수수료/세금은 반영하지 않습니다. 정수 주 단위로만 거래합니다.
+
+## 📱 안드로이드 앱 (APK)
+
+Capacitor 로 같은 화면을 앱으로 감쌌습니다. (웹과 같은 Supabase 백엔드를 사용하므로 위 설정이 먼저 되어 있어야 동작)
+
+```bash
+# 필요: Node 22+, JDK 21, Android SDK (ANDROID_HOME 설정 또는 android/local.properties 에 sdk.dir)
+npm install
+npm run android:apk
+# 결과: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+- 앱 빌드는 `.env` 의 `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` 를 사용합니다.
+- 디버그 서명 APK 이므로 다른 PC에서 빌드한 APK로 업데이트하면 "패키지 충돌"이 날 수 있습니다 → 기존 앱 삭제 후 설치.
+- 아이콘/스플래시 원본: `resources/` (`npx @capacitor/assets generate --android` 로 재생성)
