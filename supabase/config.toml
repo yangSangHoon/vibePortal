@@ -1,0 +1,5 @@
+# 신규 publishable key(sb_publishable_...)는 JWT가 아니므로
+# 브라우저에서 호출하는 stock-game 함수는 JWT 검증을 끕니다.
+# (인증은 함수 내부에서 플레이어 토큰으로 처리)
+[functions.stock-game]
+verify_jwt = false
